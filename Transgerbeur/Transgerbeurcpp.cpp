@@ -1,4 +1,5 @@
 #include <iostream>
+#include <cstring> 
 
 using namespace std;
 
@@ -9,24 +10,20 @@ enum EEtat {
     ROULEAU
 };
 
-
 struct SPalette {
     int poids;
-    char reference; 
+    char reference[20]; 
 };
-
 
 struct SRouleau {
     float longueur;
     int numero;
 };
 
-
 union UContenu {
     SPalette palette;
     SRouleau rouleau;
 };
-
 
 struct SCasier {
     int px;
@@ -36,14 +33,41 @@ struct SCasier {
 };
 
 
-
 int main() {
     cout << "Programme Transgerbeur" << endl;
 
-    SPalette palette;
-    SRouleau rouleau;
-    SCasier casier;
-    SCasier tabCasier;
+    
+    SRouleau ro1 = { 10.5f, 101 };
+
+    
+    SPalette pa1;
+    pa1.poids = 500;
+    strcpy_s(pa1.reference, "REF-PAL-001");
+
+    
+    EEtat etatC1 = VIDE;
+
+    
+    UContenu cont;
+    cont.palette = pa1;
+    cont.rouleau = ro1; 
+
+    
+    SCasier c1;
+    c1.px = 2;
+    c1.py = 3;
+    c1.etat = PALETTE;
+    c1.contenu.palette = pa1;
+
+    
+    SCasier c2 = { 1, 4, PALETTE, { pa1 } };
+
+    
+    SCasier tabCasier[9];
+    tabCasier[0] = c1;
+    tabCasier[2] = c2;
 
     return 0;
 }
+
+   
