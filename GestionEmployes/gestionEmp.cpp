@@ -18,4 +18,20 @@ struct Employe {
     Date datePriseFonction;
 };
 
+// Commit #10 : Fonction pour la saisie (passage par référence avec &)
+void saisirEmploye(Employe& e) {
+    cout << "Nom : ";
+    cin >> e.nom;
+
+    cout << "Prenom : ";
+    cin >> e.prenom;
+
+    cout << "Date d'embauche (jj mm aaaa) : ";
+    cin >> e.dateEmbauche.jour >> e.dateEmbauche.mois >> e.dateEmbauche.annee;
+
+    cout << "Date de prise de fonction (jj mm aaaa) : ";
+    cin >> e.datePriseFonction.jour >> e.datePriseFonction.mois >> e.datePriseFonction.annee;
+}
+
+
 
