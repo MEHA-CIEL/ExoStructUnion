@@ -42,6 +42,14 @@ void afficherEmploye(const Employe& e) {
     cout << "Prise de fonction : " << e.datePriseFonction.jour << "/" << e.datePriseFonction.mois << "/" << e.datePriseFonction.annee << endl;
 }
 
+// Programme principal (Commit #12 et final)
+int main() {
+    Employe emp;
 
+    saisirEmploye(emp);
+    afficherEmploye(emp);
+
+    return 0;
+}
 
 
