@@ -31,7 +31,17 @@ void saisirEmploye(Employe& e) {
 
     cout << "Date de prise de fonction (jj mm aaaa) : ";
     cin >> e.datePriseFonction.jour >> e.datePriseFonction.mois >> e.datePriseFonction.annee;
+
 }
+// Commit #11 : Fonction pour l'affichage
+void afficherEmploye(const Employe& e) {
+    cout << "\n--- Fiche Employe ---" << endl;
+    cout << "Nom               : " << e.nom << endl;
+    cout << "Prenom            : " << e.prenom << endl;
+    cout << "Date d'embauche   : " << e.dateEmbauche.jour << "/" << e.dateEmbauche.mois << "/" << e.dateEmbauche.annee << endl;
+    cout << "Prise de fonction : " << e.datePriseFonction.jour << "/" << e.datePriseFonction.mois << "/" << e.datePriseFonction.annee << endl;
+}
+
 
 
 
